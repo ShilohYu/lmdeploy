@@ -56,8 +56,8 @@ def _is_sequential_g_idx(tensor: torch.Tensor) -> bool:
     flat = tensor.flatten().long().cpu()
     if int(flat[0]) != 0:
         return False
-    nonzero = (flat != 0).nonzero()
-    run_len = int(nonzero[0]) if len(nonzero) else tensor.numel()
+    nonzero = (flat != 0).nonzero(as_tuple=True)[0]
+    run_len = int(nonzero[0]) if nonzero.numel() else tensor.numel()
     if run_len == 0 or tensor.numel() % run_len:
         return False
     return bool(torch.equal(flat, torch.arange(tensor.numel(), dtype=flat.dtype) // run_len))
